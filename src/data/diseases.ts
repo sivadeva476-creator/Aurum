@@ -1,0 +1,667 @@
+export interface Disease {
+  id: string;
+  icon: string; // lucide icon name
+  image: string; // disease image id for mapping
+  name: { en: string; ta: string };
+  shortDesc: { en: string; ta: string };
+  explanation: { en: string; ta: string };
+  causes: { en: string[]; ta: string[] };
+  symptoms: { en: string[]; ta: string[] };
+  prevention: { en: string[]; ta: string[] };
+  whenToSeeDoctor: { en: string; ta: string };
+}
+
+export const diseases: Disease[] = [
+  {
+    id: "diabetes",
+    icon: "Droplets",
+    image: "diabetes",
+    name: { en: "Diabetes", ta: "நீரிழிவு நோய்" },
+    shortDesc: {
+      en: "A condition where blood sugar levels are too high",
+      ta: "ரத்தத்தில் சர்க்கரை அளவு அதிகமாக இருக்கும் நிலை",
+    },
+    explanation: {
+      en: "Diabetes is a condition where your body cannot properly use the sugar (glucose) from the food you eat. Normally, a hormone called insulin helps sugar enter your cells to give you energy. In diabetes, either your body doesn't make enough insulin or can't use it well. This causes sugar to build up in your blood, which can damage your organs over time.",
+      ta: "நீரிழிவு நோய் என்பது நீங்கள் சாப்பிடும் உணவிலிருந்து கிடைக்கும் சர்க்கரையை உடல் சரியாகப் பயன்படுத்த முடியாத நிலை. சாதாரணமாக, இன்சுலின் என்ற ஹார்மோன் சர்க்கரையை உங்கள் செல்களுக்குள் அனுப்பி ஆற்றலைத் தருகிறது. நீரிழிவு நோயில், உடல் போதுமான இன்சுலின் உற்பத்தி செய்யாது அல்லது அதை சரியாகப் பயன்படுத்த முடியாது. இதனால் ரத்தத்தில் சர்க்கரை அதிகமாகி, காலப்போக்கில் உறுப்புகளை பாதிக்கும்.",
+    },
+    causes: {
+      en: [
+        "Family history of diabetes",
+        "Being overweight or obese",
+        "Lack of physical activity",
+        "Unhealthy eating habits",
+        "Age (risk increases after 45)",
+      ],
+      ta: [
+        "குடும்பத்தில் யாருக்காவது நீரிழிவு இருந்தால்",
+        "அதிக உடல் எடை",
+        "உடற்பயிற்சி இல்லாமை",
+        "ஆரோக்கியமற்ற உணவுப் பழக்கம்",
+        "வயது (45 வயதிற்கு மேல் ஆபத்து அதிகம்)",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Feeling very thirsty often",
+        "Urinating frequently, especially at night",
+        "Feeling very tired",
+        "Blurry vision",
+        "Wounds that heal slowly",
+        "Unexplained weight loss",
+      ],
+      ta: [
+        "அடிக்கடி தாகம் எடுக்கும்",
+        "அடிக்கடி சிறுநீர் கழித்தல், குறிப்பாக இரவில்",
+        "மிகவும் சோர்வாக உணர்தல்",
+        "பார்வை மங்குதல்",
+        "காயங்கள் மெதுவாக ஆறுதல்",
+        "காரணமின்றி எடை குறைதல்",
+      ],
+    },
+    prevention: {
+      en: [
+        "Eat healthy foods — more vegetables, less sugar",
+        "Exercise for at least 30 minutes daily",
+        "Maintain a healthy weight",
+        "Get regular blood sugar check-ups",
+        "Avoid smoking and limit alcohol",
+      ],
+      ta: [
+        "ஆரோக்கியமான உணவு சாப்பிடுங்கள் — அதிக காய்கறிகள், குறைவான சர்க்கரை",
+        "தினமும் குறைந்தது 30 நிமிடம் உடற்பயிற்சி செய்யுங்கள்",
+        "ஆரோக்கியமான உடல் எடையை பராமரியுங்கள்",
+        "தொடர்ந்து ரத்த சர்க்கரை பரிசோதனை செய்யுங்கள்",
+        "புகைப்பிடிக்காதீர்கள், மது அருந்துவதை குறையுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor immediately if you feel extremely thirsty, urinate very often, lose weight without reason, or feel dizzy and weak.",
+      ta: "மிகவும் தாகமாக இருந்தால், அடிக்கடி சிறுநீர் கழித்தால், காரணமின்றி எடை குறைந்தால், தலைசுற்றல் மற்றும் பலவீனமாக உணர்ந்தால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "blood-pressure",
+    icon: "Heart",
+    image: "blood-pressure",
+    name: { en: "High Blood Pressure", ta: "உயர் ரத்த அழுத்தம்" },
+    shortDesc: {
+      en: "When the force of blood against your artery walls is too high",
+      ta: "ரத்தக் குழாய்களில் ரத்த அழுத்தம் அதிகமாக இருக்கும் நிலை",
+    },
+    explanation: {
+      en: "Blood pressure is the force of blood pushing against the walls of your blood vessels. When this pressure stays high for a long time, it's called high blood pressure or hypertension. Think of it like water pressure in a pipe — if the pressure is too high, it can damage the pipe. Similarly, high blood pressure can damage your heart, brain, kidneys, and eyes over time.",
+      ta: "ரத்த அழுத்தம் என்பது ரத்தக் குழாய்களின் சுவர்களில் ரத்தம் செலுத்தும் அழுத்தம். இந்த அழுத்தம் நீண்ட நேரம் அதிகமாக இருந்தால், அதை உயர் ரத்த அழுத்தம் என்கிறோம். ஒரு குழாயில் தண்ணீர் அழுத்தம் அதிகமானால் குழாய் சேதமாவது போல, உயர் ரத்த அழுத்தம் உங்கள் இதயம், மூளை, சிறுநீரகம் மற்றும் கண்களை காலப்போக்கில் பாதிக்கும்.",
+    },
+    causes: {
+      en: [
+        "Eating too much salt",
+        "Being overweight",
+        "Not exercising enough",
+        "Stress and tension",
+        "Family history",
+        "Smoking and alcohol use",
+      ],
+      ta: [
+        "அதிக உப்பு சாப்பிடுவது",
+        "அதிக உடல் எடை",
+        "போதுமான உடற்பயிற்சி இல்லாமை",
+        "மன அழுத்தம்",
+        "குடும்ப வரலாறு",
+        "புகைப்பிடித்தல் மற்றும் மது அருந்துதல்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Headaches (especially in the morning)",
+        "Dizziness or lightheadedness",
+        "Blurred vision",
+        "Chest pain",
+        "Shortness of breath",
+        "Often, there are NO symptoms (silent killer)",
+      ],
+      ta: [
+        "தலைவலி (குறிப்பாக காலையில்)",
+        "தலைசுற்றல்",
+        "பார்வை மங்குதல்",
+        "நெஞ்சு வலி",
+        "மூச்சு திணறல்",
+        "பெரும்பாலும் எந்த அறிகுறியும் இருக்காது (அமைதியான கொல்லி)",
+      ],
+    },
+    prevention: {
+      en: [
+        "Reduce salt in your food",
+        "Exercise regularly",
+        "Maintain a healthy weight",
+        "Manage stress through yoga or meditation",
+        "Quit smoking and limit alcohol",
+        "Check blood pressure regularly",
+      ],
+      ta: [
+        "உணவில் உப்பைக் குறையுங்கள்",
+        "தொடர்ந்து உடற்பயிற்சி செய்யுங்கள்",
+        "ஆரோக்கியமான உடல் எடையை பராமரியுங்கள்",
+        "யோகா அல்லது தியானம் மூலம் மன அழுத்தத்தை குறையுங்கள்",
+        "புகைப்பிடிப்பதை நிறுத்துங்கள், மதுவை குறையுங்கள்",
+        "தொடர்ந்து ரத்த அழுத்தத்தை பரிசோதியுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor if you have severe headaches, chest pain, difficulty breathing, or if your blood pressure reading is above 140/90.",
+      ta: "கடுமையான தலைவலி, நெஞ்சு வலி, மூச்சு திணறல் இருந்தால் அல்லது ரத்த அழுத்தம் 140/90க்கு மேல் இருந்தால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "kidney-stone",
+    icon: "Bean",
+    image: "kidney-stone",
+    name: { en: "Kidney Stone", ta: "சிறுநீரக கல்" },
+    shortDesc: {
+      en: "Hard deposits that form in your kidneys and cause pain",
+      ta: "சிறுநீரகத்தில் உருவாகும் கடினமான படிவங்கள்",
+    },
+    explanation: {
+      en: "Kidney stones are hard, small pieces that form in your kidneys when certain minerals in your urine stick together. They can be as small as a grain of sand or as big as a golf ball. When a stone moves through your urinary tract, it can cause severe pain. Most small stones pass on their own, but larger ones may need treatment.",
+      ta: "சிறுநீரக கல் என்பது உங்கள் சிறுநீரில் உள்ள சில தாதுக்கள் ஒன்றாக ஒட்டிக்கொள்ளும்போது சிறுநீரகத்தில் உருவாகும் கடினமான சிறிய துண்டுகள். இவை மணல் அளவு சிறியதாகவோ அல்லது கோல்ப் பந்து அளவு பெரியதாகவோ இருக்கலாம். கல் சிறுநீர் பாதையில் நகரும்போது கடுமையான வலி ஏற்படும். சிறிய கற்கள் தானாகவே வெளியேறும், ஆனால் பெரிய கற்களுக்கு சிகிச்சை தேவைப்படலாம்.",
+    },
+    causes: {
+      en: [
+        "Not drinking enough water",
+        "Eating too much salt or protein",
+        "Family history of kidney stones",
+        "Being overweight",
+        "Certain medical conditions",
+      ],
+      ta: [
+        "போதுமான தண்ணீர் குடிக்காமல் இருப்பது",
+        "அதிக உப்பு அல்லது புரதம் சாப்பிடுவது",
+        "குடும்பத்தில் சிறுநீரக கல் வரலாறு",
+        "அதிக உடல் எடை",
+        "சில மருத்துவ நிலைகள்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Severe pain in the back or side",
+        "Pain that comes in waves",
+        "Blood in the urine (pink, red, or brown)",
+        "Nausea and vomiting",
+        "Frequent urge to urinate",
+        "Pain while urinating",
+      ],
+      ta: [
+        "முதுகு அல்லது பக்கவாட்டில் கடுமையான வலி",
+        "அலைகளாக வரும் வலி",
+        "சிறுநீரில் ரத்தம் (இளஞ்சிவப்பு, சிவப்பு அல்லது பழுப்பு)",
+        "குமட்டல் மற்றும் வாந்தி",
+        "அடிக்கடி சிறுநீர் கழிக்க வேண்டும் என்ற உணர்வு",
+        "சிறுநீர் கழிக்கும்போது வலி",
+      ],
+    },
+    prevention: {
+      en: [
+        "Drink plenty of water (at least 8-10 glasses daily)",
+        "Reduce salt intake",
+        "Eat less animal protein",
+        "Eat more fruits and vegetables",
+        "Avoid sugary drinks",
+      ],
+      ta: [
+        "நிறைய தண்ணீர் குடியுங்கள் (தினமும் குறைந்தது 8-10 கிளாஸ்)",
+        "உப்பு அளவை குறையுங்கள்",
+        "விலங்கு புரதத்தை குறையுங்கள்",
+        "அதிக பழங்கள் மற்றும் காய்கறிகள் சாப்பிடுங்கள்",
+        "சர்க்கரை பானங்களை தவிர்க்கவும்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor immediately if you have severe pain, blood in urine, fever with chills, or if you cannot urinate.",
+      ta: "கடுமையான வலி, சிறுநீரில் ரத்தம், குளிர்காய்ச்சல் அல்லது சிறுநீர் கழிக்க முடியாவிட்டால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "heart-attack",
+    icon: "HeartPulse",
+    image: "heart-attack",
+    name: { en: "Heart Attack", ta: "மாரடைப்பு" },
+    shortDesc: {
+      en: "When blood flow to the heart is suddenly blocked",
+      ta: "இதயத்திற்கு ரத்த ஓட்டம் திடீரென தடைபடும் நிலை",
+    },
+    explanation: {
+      en: "A heart attack happens when the blood flow to your heart is suddenly blocked, usually by a blood clot. Your heart muscle needs oxygen-rich blood to work properly. When blood flow is blocked, part of the heart muscle starts to die. The longer you wait for treatment, the more damage occurs. A heart attack is a medical emergency — every minute counts!",
+      ta: "மாரடைப்பு என்பது இதயத்திற்கு ரத்த ஓட்டம் திடீரென தடைபடும்போது நிகழ்கிறது, பொதுவாக ரத்தக் கட்டியால். உங்கள் இதய தசைக்கு ஆக்சிஜன் நிறைந்த ரத்தம் தேவை. ரத்த ஓட்டம் தடைபட்டால், இதய தசையின் ஒரு பகுதி இறக்கத் தொடங்கும். சிகிச்சைக்கு தாமதம் ஆனால், அதிக சேதம் ஏற்படும். மாரடைப்பு ஒரு அவசர மருத்துவ நிலை — ஒவ்வொரு நிமிடமும் முக்கியம்!",
+    },
+    causes: {
+      en: [
+        "Build-up of cholesterol in arteries",
+        "High blood pressure",
+        "Smoking",
+        "Diabetes",
+        "Obesity and lack of exercise",
+        "Family history of heart disease",
+        "Extreme stress",
+      ],
+      ta: [
+        "ரத்தக் குழாய்களில் கொலஸ்ட்ரால் படிதல்",
+        "உயர் ரத்த அழுத்தம்",
+        "புகைப்பிடித்தல்",
+        "நீரிழிவு நோய்",
+        "அதிக உடல் எடை மற்றும் உடற்பயிற்சி இல்லாமை",
+        "குடும்பத்தில் இதய நோய் வரலாறு",
+        "அதிக மன அழுத்தம்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Chest pain or pressure (feels like squeezing)",
+        "Pain spreading to arm, jaw, neck, or back",
+        "Shortness of breath",
+        "Cold sweat",
+        "Nausea or vomiting",
+        "Feeling lightheaded or dizzy",
+      ],
+      ta: [
+        "நெஞ்சு வலி அல்லது அழுத்தம் (பிழிவது போல் உணர்வு)",
+        "கை, தாடை, கழுத்து அல்லது முதுகுக்கு பரவும் வலி",
+        "மூச்சு திணறல்",
+        "குளிர்ந்த வியர்வை",
+        "குமட்டல் அல்லது வாந்தி",
+        "தலைசுற்றல்",
+      ],
+    },
+    prevention: {
+      en: [
+        "Don't smoke — quit if you do",
+        "Exercise regularly (30 minutes daily)",
+        "Eat heart-healthy foods (less oil, more fiber)",
+        "Control blood pressure and diabetes",
+        "Maintain a healthy weight",
+        "Manage stress",
+        "Get regular health check-ups",
+      ],
+      ta: [
+        "புகைப்பிடிக்காதீர்கள் — பிடிப்பவராக இருந்தால் நிறுத்துங்கள்",
+        "தொடர்ந்து உடற்பயிற்சி செய்யுங்கள் (தினமும் 30 நிமிடம்)",
+        "இதயத்திற்கு நல்ல உணவு சாப்பிடுங்கள் (குறைவான எண்ணெய், அதிக நார்ச்சத்து)",
+        "ரத்த அழுத்தம் மற்றும் நீரிழிவை கட்டுப்படுத்துங்கள்",
+        "ஆரோக்கியமான உடல் எடையை பராமரியுங்கள்",
+        "மன அழுத்தத்தை குறையுங்கள்",
+        "தொடர்ந்து உடல் பரிசோதனை செய்யுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "CALL EMERGENCY (108) IMMEDIATELY if you or someone has chest pain, difficulty breathing, or sudden weakness. Do not wait — every minute matters!",
+      ta: "நெஞ்சு வலி, மூச்சு திணறல் அல்லது திடீர் பலவீனம் இருந்தால் உடனடியாக அவசர எண் (108) அழைக்கவும். காத்திருக்காதீர்கள் — ஒவ்வொரு நிமிடமும் முக்கியம்!",
+    },
+  },
+  {
+    id: "asthma",
+    icon: "Wind",
+    image: "asthma",
+    name: { en: "Asthma", ta: "ஆஸ்துமா (மூச்சிரைப்பு)" },
+    shortDesc: {
+      en: "A condition that affects your airways and makes breathing difficult",
+      ta: "சுவாசப் பாதையை பாதித்து மூச்சு விடுவதை கடினமாக்கும் நிலை",
+    },
+    explanation: {
+      en: "Asthma is a condition where the airways in your lungs become narrow, swollen, and produce extra mucus. This makes it hard to breathe. Think of your airways like tubes — in asthma, these tubes get tight and swollen, making it difficult for air to pass through. Asthma attacks can be mild or severe. While there is no cure, asthma can be managed well with proper treatment.",
+      ta: "ஆஸ்துமா என்பது உங்கள் நுரையீரலில் உள்ள சுவாசப் பாதைகள் குறுகி, வீங்கி, அதிக சளி உற்பத்தி செய்யும் நிலை. இது மூச்சு விடுவதை கடினமாக்குகிறது. உங்கள் சுவாசப் பாதைகளை குழாய்கள் என்று நினையுங்கள் — ஆஸ்துமாவில், இந்த குழாய்கள் இறுகி வீங்குவதால் காற்று செல்வது கடினமாகிறது. ஆஸ்துமா தாக்குதல்கள் லேசாகவோ கடுமையாகவோ இருக்கலாம். குணப்படுத்த முடியாவிட்டாலும், சரியான சிகிச்சையுடன் நன்கு கட்டுப்படுத்தலாம்.",
+    },
+    causes: {
+      en: [
+        "Allergies (dust, pollen, pet hair)",
+        "Air pollution and smoke",
+        "Cold air or weather changes",
+        "Respiratory infections",
+        "Family history of asthma",
+        "Exercise (in some people)",
+        "Strong emotions or stress",
+      ],
+      ta: [
+        "ஒவ்வாமை (தூசி, மகரந்தம், செல்லப்பிராணி முடி)",
+        "காற்று மாசுபாடு மற்றும் புகை",
+        "குளிர்ந்த காற்று அல்லது வானிலை மாற்றங்கள்",
+        "சுவாச தொற்றுகள்",
+        "குடும்பத்தில் ஆஸ்துமா வரலாறு",
+        "உடற்பயிற்சி (சிலருக்கு)",
+        "கடுமையான உணர்வுகள் அல்லது மன அழுத்தம்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Wheezing (whistling sound when breathing)",
+        "Shortness of breath",
+        "Chest tightness",
+        "Coughing, especially at night",
+        "Difficulty sleeping due to breathing problems",
+      ],
+      ta: [
+        "மூச்சு விடும்போது விசில் சத்தம்",
+        "மூச்சு திணறல்",
+        "நெஞ்சு இறுக்கம்",
+        "இருமல், குறிப்பாக இரவில்",
+        "மூச்சுப் பிரச்சனையால் தூக்கமின்மை",
+      ],
+    },
+    prevention: {
+      en: [
+        "Stay away from things that trigger your asthma",
+        "Keep your home clean and dust-free",
+        "Use prescribed inhalers regularly",
+        "Avoid smoking and smoky areas",
+        "Get flu vaccines yearly",
+        "Follow your asthma action plan",
+      ],
+      ta: [
+        "ஆஸ்துமாவை தூண்டும் விஷயங்களிலிருந்து விலகி இருங்கள்",
+        "வீட்டை சுத்தமாகவும் தூசி இல்லாமலும் வையுங்கள்",
+        "மருத்துவர் பரிந்துரைத்த இன்ஹேலர்களை தொடர்ந்து பயன்படுத்துங்கள்",
+        "புகைப்பிடிப்பதை தவிர்க்கவும், புகை நிறைந்த இடங்களை தவிர்க்கவும்",
+        "ஆண்டுதோறும் காய்ச்சல் தடுப்பூசி போடுங்கள்",
+        "உங்கள் ஆஸ்துமா செயல் திட்டத்தை பின்பற்றுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor if your inhaler doesn't help, if you can't speak in full sentences due to breathlessness, or if your lips or fingernails turn blue.",
+      ta: "இன்ஹேலர் உதவியாக இல்லாவிட்டால், மூச்சு திணறலால் முழு வாக்கியங்களில் பேச முடியாவிட்டால், அல்லது உதடுகள் அல்லது நகங்கள் நீலமாக மாறினால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "thyroid",
+    icon: "Zap",
+    image: "thyroid",
+    name: { en: "Thyroid Disorder", ta: "தைராய்டு கோளாறு" },
+    shortDesc: {
+      en: "A condition where the thyroid gland produces too much or too little hormone",
+      ta: "தைராய்டு சுரப்பி அதிகமாகவோ குறைவாகவோ ஹார்மோன் சுரக்கும் நிலை",
+    },
+    explanation: {
+      en: "The thyroid is a small, butterfly-shaped gland in your neck that controls how fast your body uses energy. When this gland makes too much hormone (hyperthyroidism), your body speeds up — you may feel nervous, lose weight, and have a fast heartbeat. When it makes too little hormone (hypothyroidism), your body slows down — you may feel tired, gain weight, and feel cold. Both conditions can be managed with proper medication.",
+      ta: "தைராய்டு என்பது உங்கள் கழுத்தில் உள்ள பட்டாம்பூச்சி வடிவ சிறிய சுரப்பி, இது உடல் ஆற்றலை எவ்வளவு வேகமாகப் பயன்படுத்துகிறது என்பதை கட்டுப்படுத்துகிறது. இந்த சுரப்பி அதிக ஹார்மோன் சுரந்தால் (ஹைப்பர்தைராய்டிசம்), உடல் வேகமாக இயங்கும் — பதற்றம், எடை குறைதல், இதயத்துடிப்பு அதிகரிக்கும். குறைவாக சுரந்தால் (ஹைப்போதைராய்டிசம்), உடல் மெதுவாக இயங்கும் — சோர்வு, எடை அதிகரிப்பு, குளிர் உணர்வு ஏற்படும். இரண்டு நிலைகளையும் சரியான மருந்துகளால் கட்டுப்படுத்தலாம்.",
+    },
+    causes: {
+      en: [
+        "Autoimmune diseases (body attacks thyroid)",
+        "Iodine deficiency in diet",
+        "Family history of thyroid problems",
+        "Radiation therapy to the neck",
+        "Certain medications",
+        "Pregnancy (temporary thyroid changes)",
+      ],
+      ta: [
+        "தன்னுடல் தாக்க நோய்கள் (உடல் தைராய்டை தாக்குதல்)",
+        "உணவில் அயோடின் குறைபாடு",
+        "குடும்பத்தில் தைராய்டு பிரச்சனை வரலாறு",
+        "கழுத்துப் பகுதியில் கதிர்வீச்சு சிகிச்சை",
+        "சில மருந்துகள்",
+        "கர்ப்பம் (தற்காலிக தைராய்டு மாற்றங்கள்)",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Unexplained weight gain or weight loss",
+        "Feeling very tired or very energetic",
+        "Feeling cold or hot all the time",
+        "Hair loss or dry skin",
+        "Irregular heartbeat",
+        "Mood swings, anxiety, or depression",
+        "Swelling in the neck (goiter)",
+      ],
+      ta: [
+        "காரணமின்றி எடை அதிகரிப்பு அல்லது குறைவு",
+        "மிகவும் சோர்வாக அல்லது மிகவும் சுறுசுறுப்பாக உணர்தல்",
+        "எப்போதும் குளிர் அல்லது வெப்பமாக உணர்தல்",
+        "முடி உதிர்தல் அல்லது வறண்ட தோல்",
+        "ஒழுங்கற்ற இதயத்துடிப்பு",
+        "மனநிலை மாற்றங்கள், பதற்றம் அல்லது மனச்சோர்வு",
+        "கழுத்தில் வீக்கம் (கழலை)",
+      ],
+    },
+    prevention: {
+      en: [
+        "Eat iodine-rich foods (iodized salt, seafood)",
+        "Get regular thyroid check-ups",
+        "Don't ignore neck swelling",
+        "Manage stress effectively",
+        "Take prescribed medications regularly",
+      ],
+      ta: [
+        "அயோடின் நிறைந்த உணவுகள் சாப்பிடுங்கள் (அயோடின் உப்பு, கடல் உணவு)",
+        "தொடர்ந்து தைராய்டு பரிசோதனை செய்யுங்கள்",
+        "கழுத்து வீக்கத்தை அலட்சியப்படுத்தாதீர்கள்",
+        "மன அழுத்தத்தை திறம்பட நிர்வகியுங்கள்",
+        "பரிந்துரைக்கப்பட்ட மருந்துகளை தொடர்ந்து எடுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor if you notice neck swelling, unexplained weight changes, extreme fatigue, or if you feel your heart racing without physical activity.",
+      ta: "கழுத்து வீக்கம், காரணமின்றி எடை மாற்றம், அதிக சோர்வு, அல்லது உடல் செயல்பாடு இல்லாமல் இதயத் துடிப்பு அதிகரித்தால் மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "dengue",
+    icon: "Bug",
+    image: "dengue",
+    name: { en: "Dengue Fever", ta: "டெங்கு காய்ச்சல்" },
+    shortDesc: {
+      en: "A mosquito-borne viral infection causing high fever and joint pain",
+      ta: "கொசுவால் பரவும் வைரஸ் நோய், அதிக காய்ச்சல் மற்றும் மூட்டு வலி ஏற்படும்",
+    },
+    explanation: {
+      en: "Dengue is a viral infection spread by the bite of an infected Aedes mosquito. These mosquitoes usually bite during the day, especially in the morning and evening. Dengue causes high fever, severe headache, pain behind the eyes, and joint/muscle pain. Most people recover in 1-2 weeks, but in severe cases, it can lead to dengue hemorrhagic fever, which can be life-threatening.",
+      ta: "டெங்கு என்பது பாதிக்கப்பட்ட ஏடிஸ் கொசுவின் கடியால் பரவும் வைரஸ் நோய். இந்த கொசுக்கள் பொதுவாக பகல் நேரத்தில், குறிப்பாக காலையிலும் மாலையிலும் கடிக்கும். டெங்கு அதிக காய்ச்சல், கடுமையான தலைவலி, கண்களுக்குப் பின் வலி, மூட்டு/தசை வலி ஏற்படுத்தும். பெரும்பாலானோர் 1-2 வாரத்தில் குணமாவார்கள், ஆனால் கடுமையான சந்தர்ப்பங்களில், டெங்கு ரத்தப்போக்கு காய்ச்சலாக மாறி உயிருக்கு ஆபத்தாக இருக்கலாம்.",
+    },
+    causes: {
+      en: [
+        "Bite from infected Aedes mosquito",
+        "Standing water where mosquitoes breed",
+        "Living in tropical/subtropical areas",
+        "Rainy season increases risk",
+        "Previous dengue infection (risk of severe dengue)",
+      ],
+      ta: [
+        "பாதிக்கப்பட்ட ஏடிஸ் கொசு கடித்தல்",
+        "கொசுக்கள் இனப்பெருக்கம் செய்யும் தேங்கி நிற்கும் தண்ணீர்",
+        "வெப்பமண்டல பகுதிகளில் வாழ்வது",
+        "மழைக்காலத்தில் ஆபத்து அதிகரிக்கும்",
+        "முன்பு டெங்கு வந்திருத்தல் (கடுமையான டெங்கு ஆபத்து)",
+      ],
+    },
+    symptoms: {
+      en: [
+        "High fever (104°F / 40°C)",
+        "Severe headache",
+        "Pain behind the eyes",
+        "Joint and muscle pain (breakbone fever)",
+        "Skin rash (appears 2-5 days after fever)",
+        "Nausea and vomiting",
+        "Mild bleeding (nose, gums)",
+      ],
+      ta: [
+        "அதிக காய்ச்சல் (104°F / 40°C)",
+        "கடுமையான தலைவலி",
+        "கண்களுக்குப் பின் வலி",
+        "மூட்டு மற்றும் தசை வலி (எலும்பு முறிவு காய்ச்சல்)",
+        "தோல் தடிப்பு (காய்ச்சலுக்கு 2-5 நாட்கள் பிறகு)",
+        "குமட்டல் மற்றும் வாந்தி",
+        "லேசான ரத்தப்போக்கு (மூக்கு, ஈறுகள்)",
+      ],
+    },
+    prevention: {
+      en: [
+        "Use mosquito repellent and nets",
+        "Wear long sleeves and pants",
+        "Remove standing water around your home",
+        "Use screens on windows and doors",
+        "Keep surroundings clean",
+        "Avoid outdoor activities during dawn and dusk",
+      ],
+      ta: [
+        "கொசு விரட்டி மற்றும் வலைகளைப் பயன்படுத்துங்கள்",
+        "நீண்ட கை சட்டை மற்றும் கால்சட்டை அணியுங்கள்",
+        "வீட்டைச் சுற்றி தேங்கி நிற்கும் தண்ணீரை அகற்றுங்கள்",
+        "ஜன்னல்கள் மற்றும் கதவுகளில் வலைகளைப் பொருத்துங்கள்",
+        "சுற்றுப்புறத்தை சுத்தமாக வையுங்கள்",
+        "அதிகாலை மற்றும் அந்தி நேரத்தில் வெளியில் செல்வதை தவிர்க்கவும்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor immediately if you have high fever with severe body pain, bleeding from nose or gums, blood in vomit or stool, or severe stomach pain.",
+      ta: "அதிக காய்ச்சல் கடுமையான உடல் வலியுடன் இருந்தால், மூக்கு அல்லது ஈறுகளில் ரத்தம் வந்தால், வாந்தி அல்லது மலத்தில் ரத்தம் இருந்தால், கடுமையான வயிற்று வலி இருந்தால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "cholesterol",
+    icon: "Activity",
+    image: "cholesterol",
+    name: { en: "High Cholesterol", ta: "உயர் கொலஸ்ட்ரால்" },
+    shortDesc: {
+      en: "Too much fatty substance in your blood that can block arteries",
+      ta: "ரத்தத்தில் அதிக கொழுப்புப் பொருள் இருந்து ரத்தக் குழாய்களை அடைக்கும் நிலை",
+    },
+    explanation: {
+      en: "Cholesterol is a waxy, fat-like substance in your blood. Your body needs some cholesterol to build cells, but too much can be dangerous. When you have high cholesterol, fatty deposits build up in your blood vessels. Over time, these deposits grow and make it hard for blood to flow through your arteries. This can lead to heart attack or stroke. The tricky part is — high cholesterol has NO symptoms, so regular testing is important.",
+      ta: "கொலஸ்ட்ரால் என்பது உங்கள் ரத்தத்தில் உள்ள மெழுகு போன்ற கொழுப்புப் பொருள். செல்களை உருவாக்க உங்கள் உடலுக்கு சிறிது கொலஸ்ட்ரால் தேவை, ஆனால் அதிகமாக இருந்தால் ஆபத்து. உயர் கொலஸ்ட்ரால் இருக்கும்போது, ரத்தக் குழாய்களில் கொழுப்பு படிகிறது. காலப்போக்கில் இவை வளர்ந்து ரத்தம் குழாய்கள் வழியாக செல்வதை கடினமாக்கும். இது மாரடைப்பு அல்லது பக்கவாதத்திற்கு வழிவகுக்கும். சிக்கலான விஷயம் என்னவெனில் — உயர் கொலஸ்ட்ராலுக்கு எந்த அறிகுறியும் இல்லை, எனவே தொடர் பரிசோதனை முக்கியம்.",
+    },
+    causes: {
+      en: [
+        "Eating foods high in saturated fat (fried food, red meat)",
+        "Lack of physical activity",
+        "Being overweight",
+        "Smoking",
+        "Family history (genetic)",
+        "Age (cholesterol rises with age)",
+        "Diabetes",
+      ],
+      ta: [
+        "நிறைவுற்ற கொழுப்பு அதிகமுள்ள உணவுகள் (பொரித்த உணவு, சிவப்பு இறைச்சி)",
+        "உடற்பயிற்சி இல்லாமை",
+        "அதிக உடல் எடை",
+        "புகைப்பிடித்தல்",
+        "குடும்ப வரலாறு (மரபணு)",
+        "வயது (வயதாக கொலஸ்ட்ரால் அதிகரிக்கும்)",
+        "நீரிழிவு நோய்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Usually NO symptoms (silent condition)",
+        "Only detected through blood tests",
+        "In severe cases: chest pain (angina)",
+        "Fatty deposits around eyes (xanthelasma)",
+        "Symptoms appear only when complications develop",
+      ],
+      ta: [
+        "பொதுவாக எந்த அறிகுறியும் இல்லை (அமைதியான நிலை)",
+        "ரத்தப் பரிசோதனையால் மட்டுமே கண்டறியப்படும்",
+        "கடுமையான நிலையில்: நெஞ்சு வலி",
+        "கண்களைச் சுற்றி கொழுப்பு படிதல்",
+        "சிக்கல்கள் உருவாகும்போது மட்டுமே அறிகுறிகள் தோன்றும்",
+      ],
+    },
+    prevention: {
+      en: [
+        "Eat heart-healthy foods (oats, nuts, fruits, vegetables)",
+        "Reduce fried and fatty foods",
+        "Exercise for 30 minutes daily",
+        "Maintain a healthy weight",
+        "Quit smoking",
+        "Get cholesterol tested regularly (every 4-6 years)",
+        "Limit alcohol consumption",
+      ],
+      ta: [
+        "இதயத்திற்கு நல்ல உணவுகள் சாப்பிடுங்கள் (ஓட்ஸ், கொட்டைகள், பழங்கள், காய்கறிகள்)",
+        "பொரித்த மற்றும் கொழுப்பு உணவுகளை குறையுங்கள்",
+        "தினமும் 30 நிமிடம் உடற்பயிற்சி செய்யுங்கள்",
+        "ஆரோக்கியமான உடல் எடையை பராமரியுங்கள்",
+        "புகைப்பிடிப்பதை நிறுத்துங்கள்",
+        "தொடர்ந்து கொலஸ்ட்ரால் பரிசோதனை செய்யுங்கள் (ஒவ்வொரு 4-6 வருடங்களுக்கும்)",
+        "மது அருந்துவதை குறையுங்கள்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "Get your cholesterol checked regularly. See a doctor immediately if you experience chest pain, shortness of breath, or sudden numbness in your limbs.",
+      ta: "தொடர்ந்து கொலஸ்ட்ரால் பரிசோதனை செய்யுங்கள். நெஞ்சு வலி, மூச்சு திணறல், அல்லது கை கால்களில் திடீர் மரத்துப்போதல் இருந்தால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+  {
+    id: "tuberculosis",
+    icon: "Shield",
+    image: "tuberculosis",
+    name: { en: "Tuberculosis (TB)", ta: "காசநோய் (TB)" },
+    shortDesc: {
+      en: "A bacterial infection that mainly affects the lungs",
+      ta: "முக்கியமாக நுரையீரலை பாதிக்கும் பாக்டீரியா தொற்று",
+    },
+    explanation: {
+      en: "Tuberculosis (TB) is an infectious disease caused by bacteria that usually attacks the lungs. It spreads through the air when an infected person coughs, sneezes, or talks. TB can be serious, but it is curable with proper treatment. The treatment takes 6-9 months of regular medication. It's very important to complete the full course of medicines, even if you feel better, to prevent drug-resistant TB.",
+      ta: "காசநோய் (TB) என்பது பொதுவாக நுரையீரலை தாக்கும் பாக்டீரியாவால் ஏற்படும் தொற்று நோய். பாதிக்கப்பட்ட நபர் இருமல், தும்மல் அல்லது பேசும்போது காற்றின் வழியாக பரவுகிறது. TB தீவிரமானதாக இருக்கலாம், ஆனால் சரியான சிகிச்சையால் குணப்படுத்தலாம். சிகிச்சை 6-9 மாதங்கள் தொடர் மருந்து எடுக்க வேண்டும். நீங்கள் நன்றாக உணர்ந்தாலும் மருந்துகளின் முழு கோர்ஸையும் முடிப்பது மிக முக்கியம், மருந்து எதிர்ப்பு TB தடுக்க.",
+    },
+    causes: {
+      en: [
+        "Mycobacterium tuberculosis bacteria",
+        "Close contact with infected person",
+        "Weak immune system (HIV, diabetes, malnutrition)",
+        "Crowded living conditions",
+        "Poor ventilation",
+        "Smoking and alcohol abuse",
+      ],
+      ta: [
+        "மைக்கோபாக்டீரியம் டியூபர்குலோசிஸ் பாக்டீரியா",
+        "பாதிக்கப்பட்ட நபருடன் நெருங்கிய தொடர்பு",
+        "பலவீனமான நோய் எதிர்ப்பு சக்தி (HIV, நீரிழிவு, ஊட்டச்சத்து குறைபாடு)",
+        "நெரிசலான வாழ்க்கை சூழ்நிலைகள்",
+        "காற்றோட்டம் இல்லாத இடங்கள்",
+        "புகைப்பிடித்தல் மற்றும் மது அருந்துதல்",
+      ],
+    },
+    symptoms: {
+      en: [
+        "Persistent cough lasting more than 2-3 weeks",
+        "Coughing up blood or sputum",
+        "Chest pain while breathing or coughing",
+        "Fever, especially in the evening",
+        "Night sweats",
+        "Unexplained weight loss",
+        "Loss of appetite",
+        "Fatigue and weakness",
+      ],
+      ta: [
+        "2-3 வாரங்களுக்கு மேல் நீடிக்கும் தொடர் இருமல்",
+        "இருமலில் ரத்தம் அல்லது சளி வருதல்",
+        "மூச்சு விடும்போது அல்லது இருமும்போது நெஞ்சு வலி",
+        "காய்ச்சல், குறிப்பாக மாலை நேரத்தில்",
+        "இரவு வியர்வை",
+        "காரணமின்றி எடை குறைதல்",
+        "பசியின்மை",
+        "சோர்வு மற்றும் பலவீனம்",
+      ],
+    },
+    prevention: {
+      en: [
+        "Get BCG vaccination (especially for children)",
+        "Cover mouth when coughing or sneezing",
+        "Ensure good ventilation in living spaces",
+        "Complete full course of TB medication if infected",
+        "Get tested if you've been near someone with TB",
+        "Maintain a healthy immune system",
+        "Avoid close contact with active TB patients",
+      ],
+      ta: [
+        "BCG தடுப்பூசி போடுங்கள் (குறிப்பாக குழந்தைகளுக்கு)",
+        "இருமல் அல்லது தும்மும்போது வாயை மூடுங்கள்",
+        "வாழும் இடங்களில் நல்ல காற்றோட்டம் இருக்கட்டும்",
+        "தொற்று இருந்தால் TB மருந்தின் முழு கோர்ஸையும் முடியுங்கள்",
+        "TB உள்ள ஒருவருக்கு அருகில் இருந்திருந்தால் பரிசோதனை செய்யுங்கள்",
+        "ஆரோக்கியமான நோய் எதிர்ப்பு சக்தியை பராமரியுங்கள்",
+        "செயலில் உள்ள TB நோயாளிகளுடன் நெருங்கிய தொடர்பை தவிர்க்கவும்",
+      ],
+    },
+    whenToSeeDoctor: {
+      en: "See a doctor immediately if you have a cough lasting more than 2 weeks, cough with blood, unexplained weight loss, or persistent fever with night sweats.",
+      ta: "2 வாரங்களுக்கு மேல் இருமல் நீடித்தால், இருமலில் ரத்தம் வந்தால், காரணமின்றி எடை குறைந்தால், அல்லது இரவு வியர்வையுடன் தொடர் காய்ச்சல் இருந்தால் உடனடியாக மருத்துவரை அணுகுங்கள்.",
+    },
+  },
+];
